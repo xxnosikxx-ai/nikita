@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sebastian — Прости меня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #021018, #082032, #0f3460);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: white;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+      opacity: 0.5;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.8);
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 700px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 35px;
+      padding: 50px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(0,0,0,0.4);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 52px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #67e8f9, #93c5fd, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      padding: 18px 38px;
+      border-radius: 100px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 10px;
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      color: white;
+      box-shadow: 0 10px 30px rgba(99,102,241,0.5);
+    }
+
+    .yes:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(99,102,241,0.7);
+    }
+
+    .no {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .no:hover {
+      transform: scale(0.95);
+      opacity: 0.7;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      animation: fly 4s linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes fly {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-900px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .final {
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px rgba(255,255,255,0.3);
+      }
+      to {
+        text-shadow: 0 0 25px rgba(139,92,246,0.9);
+      }
+    }
+
+    .small {
+      margin-top: 20px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <div id="scene1">
+      <h1>Sebastian...</h1>
+      <p>
+        Глубоко под водой, среди тёмных коридоров комплекса,
+        даже Себастьян знает одну вещь:
+        <br><br>
+        некоторые люди слишком важны,
+        чтобы терять их из‑за ошибки.
+        <br><br>
+        Поэтому я сделал эту игру специально для тебя.
+      </p>
+
+      <button class="btn yes" onclick="nextScene()">Спуститься глубже</button>
+    </div>
+
+    <div id="scene2" class="hidden">
+      <h1>Pressure — Signal Hunt 🌊</h1>
+      <p>
+        Себастьян потерял сигнал дружбы.
+        Собери 5 фрагментов, чтобы восстановить связь.
+      </p>
+
+     <img src="seb.png"
+style="width:220px;border-radius:25px;margin-bottom:25px;box-shadow:0 0 30px rgba(255,255,255,0.2);">
+
+      <button class="btn yes" onclick="collectHeart()">📡 Найти сигнал</button>
+
+      <p id="counter">Сигналов найдено: 0 / 5</p>
+    </div>
+
+    <div id="scene3" class="hidden">
+      <h1 class="final">Connection Restored ✨</h1>
+
+      <p>
+        Даже в мире Pressure,
+        полном тревоги и темноты,
+        есть вещи важнее страха.
+        <br><br>
+        Например — дружба.
+        <br><br>
+        Прости меня.
+        Я правда не хочу терять тебя.
+      </p>
+
+      <button class="btn yes" onclick="showHearts()">💙 Простить</button>
+      <button class="btn no" onclick="alert('Себастьян всё ещё ждёт ответа... 🌊')">...</button>
+
+      <div class="small">Inspired by Pressure (Roblox)</div>
+    </div>
+  </div>
+
+  <script>
+    const stars = document.getElementById('stars');
+
+    for(let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+
+      stars.appendChild(star);
+    }
+
+    function nextScene() {
+      document.getElementById('scene1').classList.add('hidden');
+      document.getElementById('scene2').classList.remove('hidden');
+    }
+
+    let hearts = 0;
+
+    function collectHeart() {
+      hearts++;
+      document.getElementById('counter').innerText = `Сигналов найдено: ${hearts} / 5`;
+
+      createFloatingHeart();
+
+      if(hearts >= 5) {
+        setTimeout(() => {
+          document.getElementById('scene2').classList.add('hidden');
+          document.getElementById('scene3').classList.remove('hidden');
+        }, 600);
+      }
+    }
+
+    function createFloatingHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '🌊';
+
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.bottom = '-20px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+
+    function showHearts() {
+      for(let i = 0; i < 25; i++) {
+        setTimeout(createFloatingHeart, i * 120);
+      }
+
+      setTimeout(() => {
+        alert('Связь восстановлена 💙');
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
